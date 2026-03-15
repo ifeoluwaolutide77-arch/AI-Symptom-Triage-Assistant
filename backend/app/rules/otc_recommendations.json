@@ -1,0 +1,320 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "description": "OTC recommendation rules. DEMO/MVP content — must be reviewed by a pharmacist and clinical team before production use. Dosing guidance intentionally omitted; users are directed to follow product labels and consult a pharmacist."
+  },
+  "recommendations": [
+    {
+      "id": "OTC-ANALGESIC-001",
+      "symptom_target": "pain_fever",
+      "medication_category": "analgesic_antipyretic",
+      "category_label": "Pain Relief / Fever Reducer",
+      "examples": ["Paracetamol (acetaminophen)", "Ibuprofen"],
+      "purpose": "Relief of mild-to-moderate pain (headache, body aches, sore throat) and/or fever reduction.",
+      "major_cautions": [
+        "Do not exceed the recommended dose on the product label.",
+        "Paracetamol: risk of liver damage in overdose. Do not take with other paracetamol-containing products.",
+        "Ibuprofen: may cause stomach irritation. Take with food. Avoid if you have a history of stomach ulcers.",
+        "Ibuprofen: avoid in third trimester of pregnancy."
+      ],
+      "contraindicated_for": ["aspirin_allergy_for_ibuprofen", "severe_liver_disease_for_paracetamol", "active_gi_bleed"],
+      "age_restriction": "Paracetamol: suitable for all ages at appropriate formulation/dose. Ibuprofen: generally from 3 months (infant formulations) — always check the label.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Pain not relieved after 3 days of regular OTC use",
+        "Fever persisting more than 3 days",
+        "New symptoms develop"
+      ],
+      "label_note": "Always follow the dosing instructions on the product label. Do not exceed the stated dose. Consult a pharmacist if you are taking other medications.",
+      "non_drug_advice": ["Rest", "Stay hydrated", "Cool compresses for localised pain"]
+    },
+    {
+      "id": "OTC-ORS-001",
+      "symptom_target": "dehydration_support",
+      "medication_category": "oral_rehydration",
+      "category_label": "Oral Rehydration Support",
+      "examples": ["Oral Rehydration Salts (ORS) sachets", "Electrolyte drinks"],
+      "purpose": "Replace fluids and electrolytes lost through vomiting or diarrhoea.",
+      "major_cautions": [
+        "Follow the mixing instructions exactly — do not add extra sugar or salt.",
+        "Not a substitute for medical treatment in severe dehydration."
+      ],
+      "contraindicated_for": [],
+      "age_restriction": "Suitable for all ages. Use paediatric formulations for children.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Unable to keep fluids down for more than 24 hours (adults) or 12 hours (children)",
+        "Signs of severe dehydration (very dry mouth, no urination, confusion, rapid heartbeat)"
+      ],
+      "label_note": "Follow sachet instructions for mixing. Sip slowly and frequently rather than drinking large amounts at once.",
+      "non_drug_advice": ["Sip small amounts frequently", "Avoid caffeine and alcohol", "Resume normal diet gradually when tolerated"]
+    },
+    {
+      "id": "OTC-NASAL-001",
+      "symptom_target": "nasal_congestion",
+      "medication_category": "nasal_saline",
+      "category_label": "Nasal Saline Products",
+      "examples": ["Saline nasal spray", "Saline nasal rinse / irrigation"],
+      "purpose": "Help clear nasal congestion and thin mucus. Drug-free option.",
+      "major_cautions": [
+        "Use sterile or previously boiled water for nasal rinses.",
+        "Do not share nasal spray devices."
+      ],
+      "contraindicated_for": [],
+      "age_restriction": "Suitable for all ages.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Nasal symptoms persisting more than 10 days",
+        "Facial pain/swelling not improving"
+      ],
+      "label_note": "Follow product instructions. Saline products are generally very safe.",
+      "non_drug_advice": ["Steam inhalation (adults)", "Elevate head when sleeping", "Stay hydrated"]
+    },
+    {
+      "id": "OTC-DECONGEST-001",
+      "symptom_target": "nasal_congestion",
+      "medication_category": "decongestant",
+      "category_label": "Nasal Decongestant",
+      "examples": ["Pseudoephedrine (oral)", "Oxymetazoline nasal spray"],
+      "purpose": "Short-term relief of nasal congestion.",
+      "major_cautions": [
+        "Nasal decongestant sprays: do not use for more than 3–5 days (risk of rebound congestion).",
+        "Oral decongestants: may raise blood pressure. Avoid if you have hypertension, heart disease, or thyroid disorders.",
+        "May cause insomnia or restlessness."
+      ],
+      "contraindicated_for": ["hypertension", "heart_disease", "monoamine_oxidase_inhibitor_use", "pregnancy"],
+      "age_restriction": "Generally not recommended for children under 6 (oral) or 12 (some products). Check label.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": false,
+      "seek_care_triggers": [
+        "Congestion not improving after 7 days",
+        "Facial swelling or high fever"
+      ],
+      "label_note": "Use for the shortest time possible. Follow the product label strictly.",
+      "non_drug_advice": ["Saline nasal rinse as alternative", "Steam inhalation", "Stay hydrated"]
+    },
+    {
+      "id": "OTC-COUGH-001",
+      "symptom_target": "cough",
+      "medication_category": "cough_suppressant",
+      "category_label": "Cough Relief",
+      "examples": ["Dextromethorphan (dry cough)", "Honey and lemon (home remedy)"],
+      "purpose": "Symptomatic relief of dry, non-productive cough.",
+      "major_cautions": [
+        "Cough suppressants are not recommended for productive (wet) coughs.",
+        "Do not give honey to children under 1 year (botulism risk).",
+        "Dextromethorphan: may interact with certain antidepressants (SSRIs, MAOIs)."
+      ],
+      "contraindicated_for": ["infant_0_1_for_honey"],
+      "age_restriction": "Many cough medicines not recommended for children under 6. Honey: not for infants under 1 year.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": false,
+      "seek_care_triggers": [
+        "Cough lasting more than 3 weeks",
+        "Coughing up blood",
+        "Significant difficulty breathing"
+      ],
+      "label_note": "Follow product label. Cough medicines provide symptomatic relief only — they do not treat the underlying cause.",
+      "non_drug_advice": ["Stay hydrated", "Honey in warm water (adults and children over 1 year)", "Avoid irritants (smoke, dust)"]
+    },
+    {
+      "id": "OTC-THROAT-001",
+      "symptom_target": "sore_throat",
+      "medication_category": "throat_soothing",
+      "category_label": "Throat Soothing Products",
+      "examples": ["Throat lozenges / pastilles", "Throat spray (e.g. benzydamine)", "Warm salt water gargle"],
+      "purpose": "Symptomatic relief of sore throat pain and discomfort.",
+      "major_cautions": [
+        "Lozenges: choking hazard for young children.",
+        "Some throat sprays contain local anaesthetics — follow age/use instructions."
+      ],
+      "contraindicated_for": [],
+      "age_restriction": "Lozenges: generally not for children under 6 (choking risk). Check individual product labels.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Sore throat lasting more than 7 days",
+        "Inability to swallow fluids",
+        "High fever with sore throat"
+      ],
+      "label_note": "Follow product instructions. These provide symptomatic relief and do not treat bacterial infections.",
+      "non_drug_advice": ["Warm salt water gargle", "Stay hydrated with warm fluids", "Rest voice if hoarse"]
+    },
+    {
+      "id": "OTC-ANTACID-001",
+      "symptom_target": "heartburn_indigestion",
+      "medication_category": "antacid",
+      "category_label": "Antacid / Acid Relief",
+      "examples": ["Calcium carbonate antacid tablets", "Alginate-based liquid antacids", "Famotidine (H2 blocker)"],
+      "purpose": "Relief of heartburn, acid indigestion, and dyspepsia symptoms.",
+      "major_cautions": [
+        "Antacids can interact with other medications — take at least 2 hours apart.",
+        "Do not use regularly for more than 2 weeks without medical advice.",
+        "H2 blockers: consult a pharmacist if taking other medications."
+      ],
+      "contraindicated_for": ["severe_kidney_disease"],
+      "age_restriction": "Most antacids: adults and children over 12. Check individual product labels.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Heartburn occurring more than twice a week",
+        "Not relieved by OTC antacids",
+        "Difficulty swallowing or unexplained weight loss",
+        "Chest pain (ensure cardiac causes excluded)"
+      ],
+      "label_note": "Follow product label. If symptoms persist, see a doctor.",
+      "non_drug_advice": ["Avoid eating late at night", "Elevate head of bed", "Avoid trigger foods (spicy, fatty, acidic)", "Avoid lying down after eating"]
+    },
+    {
+      "id": "OTC-ANTIDIARR-001",
+      "symptom_target": "diarrhea",
+      "medication_category": "anti_diarrheal",
+      "category_label": "Anti-Diarrhoeal (Use with Caution)",
+      "examples": ["Loperamide"],
+      "purpose": "Short-term symptomatic relief of acute diarrhoea in adults.",
+      "major_cautions": [
+        "NOT recommended if diarrhoea is bloody or accompanied by high fever (may indicate invasive infection).",
+        "NOT recommended for children under 12 without medical advice.",
+        "Do not use for more than 48 hours without medical review.",
+        "Fluid replacement (ORS) is more important than anti-diarrhoeal medication."
+      ],
+      "contraindicated_for": ["bloody_diarrhea", "child_under_12", "active_colitis"],
+      "age_restriction": "Generally adults and adolescents over 12 only. Not for young children.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": false,
+      "seek_care_triggers": [
+        "Diarrhoea lasting more than 48 hours while taking loperamide",
+        "Blood in stool",
+        "High fever",
+        "Signs of dehydration"
+      ],
+      "label_note": "Use for the shortest time necessary. Oral rehydration is the priority treatment for diarrhoea.",
+      "non_drug_advice": ["Oral rehydration salts", "Bland diet (BRAT: bananas, rice, applesauce, toast)", "Avoid dairy and caffeine temporarily"]
+    },
+    {
+      "id": "OTC-ANTIHIST-001",
+      "symptom_target": "allergy_symptoms",
+      "medication_category": "antihistamine",
+      "category_label": "Antihistamine",
+      "examples": ["Cetirizine", "Loratadine", "Fexofenadine"],
+      "purpose": "Relief of allergic symptoms: sneezing, itchy/watery eyes, runny nose, hives.",
+      "major_cautions": [
+        "Older antihistamines (e.g. diphenhydramine, chlorpheniramine) cause drowsiness — avoid driving.",
+        "Non-drowsy antihistamines (cetirizine, loratadine) preferred for daytime use.",
+        "May interact with other sedating medications or alcohol."
+      ],
+      "contraindicated_for": [],
+      "age_restriction": "Most non-drowsy antihistamines available for children from age 2+ (syrup form). Check product label.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": false,
+      "seek_care_triggers": [
+        "Symptoms of anaphylaxis (swelling, breathing difficulty)",
+        "Allergic symptoms not controlled after several days of regular use",
+        "Recurring symptoms needing long-term management"
+      ],
+      "label_note": "Follow product label. Consult a pharmacist before use in pregnancy or breastfeeding.",
+      "non_drug_advice": ["Avoid known allergens where possible", "Shower after outdoor exposure during pollen season", "Keep windows closed during high pollen counts"]
+    },
+    {
+      "id": "OTC-SKIN-001",
+      "symptom_target": "skin_irritation",
+      "medication_category": "topical_skin",
+      "category_label": "Topical Skin Relief",
+      "examples": ["Emollient / moisturiser", "Hydrocortisone cream 1% (short-term)", "Calamine lotion"],
+      "purpose": "Relief of itching, mild inflammation, and skin irritation.",
+      "major_cautions": [
+        "Hydrocortisone: do not use on the face or broken skin for extended periods without medical advice.",
+        "Hydrocortisone: do not use for more than 7 days without medical advice.",
+        "Do not apply to infected skin."
+      ],
+      "contraindicated_for": ["infected_skin_for_hydrocortisone"],
+      "age_restriction": "Hydrocortisone cream: generally adults and children over 10 for OTC use. Check product label.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": false,
+      "seek_care_triggers": [
+        "Rash spreading or worsening",
+        "Signs of skin infection (pus, increasing redness, warmth)",
+        "Not improving after 7 days of OTC treatment"
+      ],
+      "label_note": "Emollients can be used freely. Hydrocortisone: follow product instructions and time limits strictly.",
+      "non_drug_advice": ["Avoid scratching", "Wear loose cotton clothing", "Use fragrance-free products", "Cool compresses for itch relief"]
+    },
+    {
+      "id": "OTC-EYE-001",
+      "symptom_target": "eye_discomfort",
+      "medication_category": "eye_comfort",
+      "category_label": "Eye Comfort Drops",
+      "examples": ["Artificial tears / lubricating eye drops", "Antihistamine eye drops (e.g. sodium cromoglicate)"],
+      "purpose": "Relief of dry, tired, or mildly irritated eyes. Antihistamine drops for allergic eye symptoms.",
+      "major_cautions": [
+        "Do not use if you have eye pain, vision changes, or recent eye injury — see a doctor.",
+        "Do not share eye drops.",
+        "Some drops contain preservatives — preservative-free options available for frequent use."
+      ],
+      "contraindicated_for": ["contact_lens_wearers_some_products"],
+      "age_restriction": "Artificial tears: generally suitable for all ages. Antihistamine drops: check individual product.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Vision changes",
+        "Eye pain",
+        "Thick discharge",
+        "Symptoms not improving after 2–3 days"
+      ],
+      "label_note": "Follow product instructions. Remove contact lenses before using most eye drops.",
+      "non_drug_advice": ["Rest eyes from screens", "Cool compress", "Avoid rubbing eyes"]
+    },
+    {
+      "id": "OTC-MENSTRUAL-001",
+      "symptom_target": "menstrual_pain",
+      "medication_category": "menstrual_pain",
+      "category_label": "Menstrual Pain Relief",
+      "examples": ["Ibuprofen", "Naproxen", "Paracetamol"],
+      "purpose": "Relief of menstrual cramps and associated discomfort.",
+      "major_cautions": [
+        "NSAIDs (ibuprofen, naproxen) are generally more effective for menstrual pain than paracetamol.",
+        "NSAIDs: take with food; avoid if history of stomach ulcers.",
+        "Do not exceed recommended doses."
+      ],
+      "contraindicated_for": ["aspirin_allergy", "active_gi_bleed", "severe_kidney_disease"],
+      "age_restriction": "Follow age guidelines on product label.",
+      "pregnancy_safe": false,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Pain not controlled by OTC medication",
+        "Increasingly heavy or irregular periods",
+        "Pain occurring outside of menstruation"
+      ],
+      "label_note": "Start taking pain relief at the onset of pain or just before the period starts for best effect. Follow product label.",
+      "non_drug_advice": ["Heat pad on lower abdomen", "Gentle exercise", "Warm bath"]
+    },
+    {
+      "id": "OTC-CONSTIPATION-001",
+      "symptom_target": "constipation",
+      "medication_category": "constipation_support",
+      "category_label": "Constipation Relief",
+      "examples": ["Bulk-forming laxative (e.g. psyllium / ispaghula husk)", "Osmotic laxative (e.g. macrogol / polyethylene glycol)", "Glycerol suppositories (short-term)"],
+      "purpose": "Relief of occasional constipation.",
+      "major_cautions": [
+        "Stimulant laxatives (e.g. senna, bisacodyl) should only be used short-term.",
+        "Bulk-forming laxatives: drink plenty of water to avoid obstruction.",
+        "Do not use if you have unexplained abdominal pain or suspected bowel obstruction."
+      ],
+      "contraindicated_for": ["suspected_bowel_obstruction"],
+      "age_restriction": "Varies by product. Check label. Glycerol suppositories available for children.",
+      "pregnancy_safe": true,
+      "breastfeeding_safe": true,
+      "seek_care_triggers": [
+        "Constipation lasting more than 2 weeks despite self-care",
+        "Blood in stool",
+        "Unexplained weight loss",
+        "Severe abdominal pain"
+      ],
+      "label_note": "Follow product instructions. Increase water and fibre intake alongside laxative use.",
+      "non_drug_advice": ["Increase dietary fibre (fruits, vegetables, whole grains)", "Drink plenty of water", "Regular physical activity", "Establish regular bathroom routine"]
+    }
+  ]
+}

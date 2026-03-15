@@ -1,0 +1,718 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "description": "Symptom domain definitions with follow-up question trees. DEMO/MVP content — must be clinically validated before production use."
+  },
+  "domains": {
+    "upper_respiratory": {
+      "label": "Upper Respiratory / Cold Symptoms",
+      "entry_symptoms": ["runny_nose", "sneezing", "ear_pain"],
+      "questions": [
+        {
+          "question_id": "uri_duration",
+          "question_text": "How long have you had these symptoms?",
+          "question_type": "single_choice",
+          "options": ["Less than 3 days", "3–7 days", "1–2 weeks", "More than 2 weeks"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "uri_fever",
+          "question_text": "Do you have a fever or feel feverish?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "uri_ear_pain",
+          "question_text": "Do you have ear pain or a feeling of pressure in your ears?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "uri_discharge_colour",
+          "question_text": "What colour is your nasal discharge?",
+          "question_type": "single_choice",
+          "options": ["Clear/watery", "White/cloudy", "Yellow/green", "Bloody"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "uri_facial_pain",
+          "question_text": "Do you have pain or pressure around your cheeks, forehead, or eyes?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "general_rapidly_worsening",
+          "question_text": "Are your symptoms rapidly getting worse?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        }
+      ]
+    },
+    "sore_throat": {
+      "label": "Sore Throat",
+      "entry_symptoms": ["sore_throat", "difficulty_swallowing"],
+      "questions": [
+        {
+          "question_id": "throat_duration",
+          "question_text": "How long have you had a sore throat?",
+          "question_type": "single_choice",
+          "options": ["Less than 3 days", "3–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "throat_severity",
+          "question_text": "How severe is the throat pain on a scale of 1–10?",
+          "question_type": "numeric",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "throat_fever",
+          "question_text": "Do you have a fever?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "throat_swollen_glands",
+          "question_text": "Do you have swollen or tender glands in your neck?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "throat_unable_swallow_saliva",
+          "question_text": "Are you unable to swallow your own saliva?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "throat_drooling",
+          "question_text": "Are you drooling because you cannot swallow?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "throat_noisy_breathing",
+          "question_text": "Do you have noisy breathing (stridor) or difficulty breathing?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "throat_voice_changes",
+          "question_text": "Has your voice changed (muffled or 'hot potato' voice)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "cough": {
+      "label": "Cough",
+      "entry_symptoms": ["cough", "wheezing"],
+      "questions": [
+        {
+          "question_id": "cough_duration",
+          "question_text": "How long have you had this cough?",
+          "question_type": "single_choice",
+          "options": ["Less than 1 week", "1–3 weeks", "More than 3 weeks"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "cough_type",
+          "question_text": "What type of cough do you have?",
+          "question_type": "single_choice",
+          "options": ["Dry/tickly", "Productive (bringing up mucus)", "Barking"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "cough_blood",
+          "question_text": "Have you coughed up any blood or blood-streaked mucus?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "cough_fever",
+          "question_text": "Do you have a fever?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "cough_wheezing",
+          "question_text": "Do you have any wheezing or chest tightness?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "cough_worse_night",
+          "question_text": "Is the cough worse at night or when lying down?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "cough_breathing_difficulty",
+          "question_text": "Are you having significant difficulty breathing?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        }
+      ]
+    },
+    "headache": {
+      "label": "Headache",
+      "entry_symptoms": ["headache"],
+      "questions": [
+        {
+          "question_id": "headache_sudden_onset",
+          "question_text": "Did this headache come on suddenly (within seconds to minutes)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "headache_worst_ever",
+          "question_text": "Is this the worst headache you have ever had?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "headache_duration",
+          "question_text": "How long have you had this headache?",
+          "question_type": "single_choice",
+          "options": ["Less than 4 hours", "4–24 hours", "1–3 days", "More than 3 days"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "headache_location",
+          "question_text": "Where is the headache located?",
+          "question_type": "single_choice",
+          "options": ["Both sides / all over", "One side only", "Behind the eyes", "Back of head / neck", "Forehead / temples"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "headache_severity_high",
+          "question_text": "Is this a severe headache (7 or above out of 10)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "headache_visual_changes",
+          "question_text": "Do you have any visual changes (blurred vision, flashing lights, blind spots)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "neuro_weakness_one_side",
+          "question_text": "Do you have weakness or numbness on one side of your body?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "neuro_speech_difficulty",
+          "question_text": "Are you having difficulty speaking or understanding speech?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "headache_confusion",
+          "question_text": "Are you feeling confused or not thinking clearly?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "headache_nausea",
+          "question_text": "Do you have nausea or vomiting with this headache?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "headache_light_sensitivity",
+          "question_text": "Are you sensitive to light or sound?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "fever": {
+      "label": "Fever",
+      "entry_symptoms": ["fever"],
+      "questions": [
+        {
+          "question_id": "fever_measured",
+          "question_text": "Have you measured your temperature? If so, what was the reading?",
+          "question_type": "free_text",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "fever_duration",
+          "question_text": "How long have you had a fever?",
+          "question_type": "single_choice",
+          "options": ["Less than 24 hours", "1–3 days", "4–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "fever_associated_symptoms",
+          "question_text": "Which of these do you also have?",
+          "question_type": "multi_choice",
+          "options": ["Cough", "Sore throat", "Body aches", "Headache", "Rash", "Abdominal pain", "Urinary symptoms", "None of these"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "fever_rigors",
+          "question_text": "Have you had shaking chills (rigors)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "general_rapidly_worsening",
+          "question_text": "Are your symptoms rapidly getting worse?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        }
+      ]
+    },
+    "gi": {
+      "label": "GI: Nausea / Vomiting / Diarrhoea / Abdominal Pain",
+      "entry_symptoms": ["nausea", "vomiting", "diarrhea", "abdominal_pain", "heartburn", "constipation", "bloody_stool", "bloody_vomit"],
+      "questions": [
+        {
+          "question_id": "gi_duration",
+          "question_text": "How long have you had these symptoms?",
+          "question_type": "single_choice",
+          "options": ["Less than 24 hours", "1–3 days", "4–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "gi_pain_location",
+          "question_text": "Where is the abdominal pain located?",
+          "question_type": "single_choice",
+          "options": ["Upper abdomen / stomach area", "Lower abdomen", "Right side", "Left side", "All over", "No pain", "Around the navel"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "gi_unable_keep_fluids",
+          "question_text": "Are you unable to keep fluids down?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "gi_reduced_urination",
+          "question_text": "Have you noticed reduced urination or very dark urine?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "gi_dizziness_standing",
+          "question_text": "Do you feel dizzy when you stand up?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "gi_blood_stool_vomit",
+          "question_text": "Have you noticed blood in your stool or vomit?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "gi_recent_food",
+          "question_text": "Have you eaten anything unusual or potentially spoiled recently?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "gi_others_affected",
+          "question_text": "Are other people around you affected with similar symptoms?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "urinary": {
+      "label": "Urinary Symptoms",
+      "entry_symptoms": ["urinary_burning", "urinary_frequency"],
+      "questions": [
+        {
+          "question_id": "urinary_duration",
+          "question_text": "How long have you had these urinary symptoms?",
+          "question_type": "single_choice",
+          "options": ["Less than 2 days", "2–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "urinary_pain_burning",
+          "question_text": "Do you have pain or burning when you urinate?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "urinary_blood",
+          "question_text": "Have you noticed blood in your urine?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "urinary_flank_pain",
+          "question_text": "Do you have pain in your back or sides (flank pain)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "urinary_high_fever",
+          "question_text": "Do you have a fever or chills?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "urinary_recurrent",
+          "question_text": "Have you had urinary tract infections before?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "skin": {
+      "label": "Skin Rash / Irritation",
+      "entry_symptoms": ["rash", "itching"],
+      "questions": [
+        {
+          "question_id": "skin_duration",
+          "question_text": "How long have you had this skin issue?",
+          "question_type": "single_choice",
+          "options": ["Less than 24 hours", "1–3 days", "4–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "skin_location",
+          "question_text": "Where on your body is the rash or skin change?",
+          "question_type": "free_text",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "skin_spreading_rapidly",
+          "question_text": "Is the rash spreading rapidly?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "skin_blistering",
+          "question_text": "Is the rash blistering or peeling?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "skin_non_blanching",
+          "question_text": "Does the rash fade when you press on it with a glass? (A rash that does NOT fade is more concerning.)",
+          "question_type": "single_choice",
+          "options": ["Yes, it fades (blanching)", "No, it does NOT fade (non-blanching)", "Unsure / haven't checked"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "skin_itchy",
+          "question_text": "Is the rash itchy?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "skin_new_product",
+          "question_text": "Have you used any new soaps, lotions, detergents, or medications recently?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "med_new_medication_recently",
+          "question_text": "Have you started any new medication in the past few weeks?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "med_reaction_timing",
+          "question_text": "Did the rash appear after starting the new medication?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Not applicable"],
+          "is_safety_critical": true
+        }
+      ]
+    },
+    "musculoskeletal": {
+      "label": "Musculoskeletal Pain",
+      "entry_symptoms": ["body_aches", "back_pain", "joint_pain"],
+      "questions": [
+        {
+          "question_id": "msk_duration",
+          "question_text": "How long have you had this pain?",
+          "question_type": "single_choice",
+          "options": ["Less than 48 hours (acute)", "2–7 days", "1–4 weeks", "More than 4 weeks"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "msk_location",
+          "question_text": "Where is the pain?",
+          "question_type": "free_text",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "msk_injury",
+          "question_text": "Was there a specific injury or event that started the pain?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "msk_leg_weakness",
+          "question_text": "Do you have any weakness or numbness in your legs?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "msk_bowel_bladder_changes",
+          "question_text": "Have you had any changes in bowel or bladder function (e.g. inability to urinate, incontinence)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "msk_saddle_numbness",
+          "question_text": "Do you have numbness in the groin or saddle area?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "msk_swelling_redness",
+          "question_text": "Is the affected joint or area swollen, red, or hot?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "msk_worse_rest",
+          "question_text": "Is the pain worse at rest or during the night?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "allergy": {
+      "label": "Allergic Symptoms",
+      "entry_symptoms": ["allergic_reaction", "hives", "swelling_face", "itching", "sneezing"],
+      "questions": [
+        {
+          "question_id": "allergy_trigger",
+          "question_text": "Do you know what may have triggered this reaction?",
+          "question_type": "free_text",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "allergy_breathing",
+          "question_text": "Are you having any difficulty breathing, throat tightness, or wheezing?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "allergy_swelling",
+          "question_text": "Do you have swelling of the face, lips, tongue, or throat?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "allergy_feeling_faint",
+          "question_text": "Do you feel faint, dizzy, or like you might collapse?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "allergy_previous_anaphylaxis",
+          "question_text": "Have you ever had a severe allergic reaction (anaphylaxis) before?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "allergy_epipen",
+          "question_text": "Do you have an adrenaline auto-injector (EpiPen)?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "allergy_seasonal",
+          "question_text": "Do these symptoms happen seasonally or after exposure to certain environments?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "eye": {
+      "label": "Eye Discomfort",
+      "entry_symptoms": ["eye_redness", "eye_discharge"],
+      "questions": [
+        {
+          "question_id": "eye_duration",
+          "question_text": "How long have you had this eye problem?",
+          "question_type": "single_choice",
+          "options": ["Less than 24 hours", "1–3 days", "4–7 days", "More than 1 week"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "eye_one_or_both",
+          "question_text": "Is it affecting one eye or both?",
+          "question_type": "single_choice",
+          "options": ["One eye", "Both eyes"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "eye_sudden_vision_loss",
+          "question_text": "Have you had any sudden change or loss of vision?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "eye_severe_pain",
+          "question_text": "Do you have severe eye pain?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "eye_injury",
+          "question_text": "Has there been an injury to your eye?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "eye_chemical_exposure",
+          "question_text": "Has anything been splashed or sprayed into your eye?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "eye_discharge_type",
+          "question_text": "Do you have discharge from the eye?",
+          "question_type": "single_choice",
+          "options": ["No discharge", "Watery", "Sticky / yellow-green", "Crusty in morning"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "eye_itchy",
+          "question_text": "Are your eyes itchy?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        }
+      ]
+    },
+    "chest": {
+      "label": "Chest Pain / Breathing Difficulty (Escalation Domain)",
+      "entry_symptoms": ["chest_pain", "shortness_of_breath"],
+      "questions": [
+        {
+          "question_id": "chest_onset",
+          "question_text": "When did the chest pain or breathing difficulty start?",
+          "question_type": "single_choice",
+          "options": ["Within the last hour", "Today", "In the past few days"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "chest_exertion",
+          "question_text": "Does the pain come on with physical activity?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        }
+      ],
+      "always_escalate": true,
+      "escalation_note": "Chest pain and acute breathing difficulty are ALWAYS escalated to emergency or urgent review in this triage tool. This domain exists to gather minimal context, not to provide self-care advice."
+    },
+    "menstrual": {
+      "label": "Menstrual / Reproductive Symptoms",
+      "entry_symptoms": ["menstrual_pain", "heavy_bleeding_menstrual", "vaginal_bleeding_unexpected"],
+      "questions": [
+        {
+          "question_id": "menstrual_cycle_regular",
+          "question_text": "Are your menstrual cycles usually regular?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "menstrual_bleeding_amount",
+          "question_text": "How heavy is the bleeding compared to your usual period?",
+          "question_type": "single_choice",
+          "options": ["Lighter than usual", "About normal", "Heavier than usual", "Much heavier / soaking through pads quickly"],
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "menstrual_pain_severity",
+          "question_text": "How severe is the pain (1–10)?",
+          "question_type": "numeric",
+          "options": null,
+          "is_safety_critical": false
+        },
+        {
+          "question_id": "menstrual_pregnancy_possible",
+          "question_text": "Is there any chance you could be pregnant?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No", "Unsure"],
+          "is_safety_critical": true
+        },
+        {
+          "question_id": "menstrual_dizziness",
+          "question_text": "Are you feeling dizzy, faint, or lightheaded?",
+          "question_type": "yes_no",
+          "options": ["Yes", "No"],
+          "is_safety_critical": true
+        }
+      ]
+    }
+  }
+}

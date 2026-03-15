@@ -1,0 +1,639 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "description": "Red-flag rules for the Symptom Triage Assistant. DEMO/MVP content — must be reviewed and validated by a qualified clinical team before any production use.",
+    "last_reviewed": null,
+    "reviewed_by": null
+  },
+  "rules": [
+    {
+      "id": "RF-CHEST-001",
+      "name": "Chest pain – potential cardiac event",
+      "trigger_symptoms": ["chest_pain"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Chest pain can be a sign of a serious heart or lung condition. Please seek emergency medical attention immediately by calling your local emergency number.",
+      "clinical_rationale": "Chest pain is a classic presentation for acute coronary syndrome, pulmonary embolism, aortic dissection, and tension pneumothorax. It warrants immediate emergency evaluation regardless of associated features in a triage-support context.",
+      "recommended_action": "Call emergency services (e.g. 911/999/112) or go to the nearest emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-CHEST-002",
+      "name": "Shortness of breath – acute respiratory distress",
+      "trigger_symptoms": ["shortness_of_breath"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Significant difficulty breathing requires urgent medical assessment. If you are struggling to breathe right now, call emergency services immediately.",
+      "clinical_rationale": "Acute dyspnoea may indicate PE, pneumothorax, severe asthma, anaphylaxis, or cardiac failure. Self-triage is unsafe.",
+      "recommended_action": "Call emergency services immediately if breathing is severely impaired. Otherwise seek urgent same-day medical review.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-NEURO-001",
+      "name": "Confusion or altered consciousness",
+      "trigger_symptoms": ["confusion"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Sudden confusion or altered awareness is a medical emergency. Seek immediate emergency care.",
+      "clinical_rationale": "Acute confusion can indicate stroke, meningitis/encephalitis, hypoglycaemia, poisoning, or intracranial haemorrhage.",
+      "recommended_action": "Call emergency services immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-NEURO-002",
+      "name": "Fainting or loss of consciousness",
+      "trigger_symptoms": ["fainting"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Fainting or loss of consciousness needs urgent medical assessment to rule out serious causes.",
+      "clinical_rationale": "Syncope may indicate cardiac arrhythmia, structural heart disease, PE, or neurological emergency.",
+      "recommended_action": "Seek emergency medical attention.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-NEURO-003",
+      "name": "Seizure",
+      "trigger_symptoms": ["seizure"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A seizure requires immediate medical evaluation, especially if this is a first seizure or the seizure lasted more than 5 minutes.",
+      "clinical_rationale": "New-onset seizure requires urgent evaluation for CNS pathology, metabolic emergency, or status epilepticus.",
+      "recommended_action": "Call emergency services. Do not restrain the person. Protect them from injury.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-NEURO-004",
+      "name": "Stroke-like symptoms",
+      "trigger_symptoms": ["confusion", "fainting"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["headache_sudden_onset", "neuro_weakness_one_side", "neuro_speech_difficulty", "neuro_vision_changes"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Sudden onset of weakness on one side, speech difficulty, vision changes, or worst-ever headache may indicate a stroke. This is a time-critical emergency — call emergency services NOW.",
+      "clinical_rationale": "Stroke requires rapid assessment for thrombolysis eligibility. Every minute of delay worsens outcome.",
+      "recommended_action": "Call emergency services immediately. Note the time symptoms started.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-ALLERGY-001",
+      "name": "Severe allergic reaction / anaphylaxis signs",
+      "trigger_symptoms": ["allergic_reaction", "swelling_face", "shortness_of_breath"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Swelling of the face, lips, or tongue, or difficulty breathing after an exposure may indicate anaphylaxis. This is a life-threatening emergency.",
+      "clinical_rationale": "Anaphylaxis can progress to airway obstruction and cardiovascular collapse within minutes.",
+      "recommended_action": "Use an adrenaline auto-injector (EpiPen) if available. Call emergency services immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-ALLERGY-002",
+      "name": "Hives with breathing difficulty",
+      "trigger_symptoms": ["hives", "shortness_of_breath"],
+      "trigger_conditions": {},
+      "required_all": true,
+      "severity": "emergency_now",
+      "user_message": "Hives combined with difficulty breathing may indicate a severe allergic reaction. Seek emergency help.",
+      "clinical_rationale": "Urticaria with respiratory compromise suggests systemic anaphylaxis.",
+      "recommended_action": "Call emergency services. Use adrenaline auto-injector if available.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-MENING-001",
+      "name": "Meningism red flags",
+      "trigger_symptoms": ["neck_stiffness", "fever", "headache"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A combination of severe headache, fever, and neck stiffness may indicate meningitis. This requires immediate emergency medical attention.",
+      "clinical_rationale": "The classic triad of fever, headache, and nuchal rigidity has high clinical significance for bacterial meningitis, which has rapid mortality without treatment.",
+      "recommended_action": "Go to the emergency department immediately or call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-GI-001",
+      "name": "Blood in vomit",
+      "trigger_symptoms": ["bloody_vomit"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Blood in vomit (haematemesis) can indicate serious internal bleeding. Seek emergency care immediately.",
+      "clinical_rationale": "Upper GI haemorrhage from peptic ulcer, varices, or Mallory-Weiss tear can be life-threatening.",
+      "recommended_action": "Call emergency services or go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-GI-002",
+      "name": "Blood in stool – black or bloody stool",
+      "trigger_symptoms": ["bloody_stool"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Blood in the stool or black tarry stool may indicate internal bleeding. See a doctor urgently today.",
+      "clinical_rationale": "Melaena or haematochezia can indicate upper or lower GI bleeding requiring urgent investigation.",
+      "recommended_action": "See a doctor or go to urgent care today. Go to the emergency department if bleeding is heavy or you feel faint.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-GI-003",
+      "name": "Severe abdominal pain",
+      "trigger_symptoms": ["abdominal_pain"],
+      "trigger_conditions": {
+        "severity_gte": 8
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Severe abdominal pain can indicate conditions requiring emergency surgery (such as appendicitis, bowel obstruction, or ectopic pregnancy). Seek emergency care.",
+      "clinical_rationale": "Acute abdomen with severe pain requires urgent surgical evaluation to exclude perforation, obstruction, ischaemia, or ruptured ectopic pregnancy.",
+      "recommended_action": "Go to the emergency department or call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-GI-004",
+      "name": "Severe dehydration signs with vomiting/diarrhoea",
+      "trigger_symptoms": ["vomiting", "diarrhea"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["gi_unable_keep_fluids", "gi_reduced_urination", "gi_dizziness_standing"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Signs of significant dehydration (inability to keep fluids down, reduced urination, dizziness on standing) require urgent medical assessment.",
+      "clinical_rationale": "Severe dehydration can lead to electrolyte imbalance, renal impairment, and cardiovascular compromise.",
+      "recommended_action": "See a doctor or go to urgent care today. Go to the emergency department if symptoms are severe or worsening.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-FEVER-001",
+      "name": "Very high fever – adult",
+      "trigger_symptoms": ["fever"],
+      "trigger_conditions": {
+        "temperature_gte": 39.5,
+        "age_bracket_not": ["infant_0_1", "toddler_1_3", "child_4_11"]
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "A temperature of 39.5°C (103.1°F) or above warrants urgent medical review to identify the cause.",
+      "clinical_rationale": "High fever in adults may indicate serious bacterial infection, sepsis, or other conditions requiring investigation.",
+      "recommended_action": "See a doctor urgently today.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-FEVER-002",
+      "name": "Any fever in infant under 3 months",
+      "trigger_symptoms": ["fever"],
+      "trigger_conditions": {
+        "age_bracket_in": ["infant_0_1"]
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Any fever in a baby under 3 months of age is a medical emergency. Seek emergency care immediately.",
+      "clinical_rationale": "Neonatal/young infant fever has high risk for serious bacterial infection including meningitis, UTI, and bacteraemia with limited clinical signs.",
+      "recommended_action": "Take the baby to the emergency department immediately.",
+      "population_specific": ["infant"]
+    },
+    {
+      "id": "RF-FEVER-003",
+      "name": "Fever in immunocompromised patient",
+      "trigger_symptoms": ["fever"],
+      "trigger_conditions": {
+        "is_immunocompromised": true
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Fever in a person with a weakened immune system requires urgent medical assessment, as infections can progress rapidly.",
+      "clinical_rationale": "Immunocompromised patients (chemotherapy, HIV, transplant, immunosuppressants) are at high risk for opportunistic and rapidly progressive infections.",
+      "recommended_action": "Contact your medical team or go to urgent care / emergency department today.",
+      "population_specific": ["immunocompromised"]
+    },
+    {
+      "id": "RF-PREG-001",
+      "name": "Pregnancy with abdominal pain",
+      "trigger_symptoms": ["abdominal_pain"],
+      "trigger_conditions": {
+        "is_pregnant": true
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Abdominal pain during pregnancy may indicate a serious condition such as ectopic pregnancy, placental abruption, or preterm labour. Seek emergency medical attention immediately.",
+      "clinical_rationale": "Abdominal pain in pregnancy has a broad differential including ectopic pregnancy (first trimester), placental abruption, preeclampsia complications, and preterm labour.",
+      "recommended_action": "Call emergency services or go to the emergency department / maternity unit immediately.",
+      "population_specific": ["pregnant"]
+    },
+    {
+      "id": "RF-PREG-002",
+      "name": "Pregnancy with vaginal bleeding",
+      "trigger_symptoms": ["vaginal_bleeding_unexpected"],
+      "trigger_conditions": {
+        "is_pregnant": true
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Vaginal bleeding during pregnancy requires immediate medical assessment.",
+      "clinical_rationale": "Vaginal bleeding in pregnancy may indicate threatened miscarriage, ectopic pregnancy, placenta praevia, or abruption.",
+      "recommended_action": "Go to the emergency department or maternity assessment unit immediately.",
+      "population_specific": ["pregnant"]
+    },
+    {
+      "id": "RF-PREG-003",
+      "name": "Pregnancy with severe headache or visual changes",
+      "trigger_symptoms": ["headache"],
+      "trigger_conditions": {
+        "is_pregnant": true,
+        "answer_contains": {
+          "question_ids": ["headache_severity_high", "headache_visual_changes"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A severe headache with visual changes during pregnancy may indicate pre-eclampsia or eclampsia. Seek emergency medical attention immediately.",
+      "clinical_rationale": "Pre-eclampsia can progress to eclampsia (seizures) and HELLP syndrome, both of which are life-threatening.",
+      "recommended_action": "Go to the emergency department or maternity assessment unit immediately.",
+      "population_specific": ["pregnant"]
+    },
+    {
+      "id": "RF-BLEED-001",
+      "name": "Uncontrolled bleeding",
+      "trigger_symptoms": [],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["general_uncontrolled_bleeding"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Uncontrolled bleeding requires emergency medical attention. Apply direct pressure to the wound and call emergency services.",
+      "clinical_rationale": "Haemorrhage that cannot be controlled with direct pressure risks hypovolaemic shock.",
+      "recommended_action": "Apply firm pressure. Call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-MENTAL-001",
+      "name": "Suicidal ideation or self-harm concern",
+      "trigger_symptoms": [],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["mental_self_harm", "mental_suicidal"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "If you are thinking about harming yourself or ending your life, please reach out for help now. You are not alone. Contact a crisis helpline or go to your nearest emergency department.",
+      "clinical_rationale": "Active suicidal ideation or self-harm requires immediate crisis intervention and safety planning.",
+      "recommended_action": "Contact a crisis helpline immediately (e.g. 988 Suicide & Crisis Lifeline in the US, 116 123 Samaritans in the UK). If in immediate danger, call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-SKIN-001",
+      "name": "Rash with systemic symptoms suggesting severe reaction",
+      "trigger_symptoms": ["rash", "fever"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["skin_spreading_rapidly", "skin_blistering"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "A rash with fever that is spreading rapidly or causing blisters needs urgent medical review to rule out serious conditions.",
+      "clinical_rationale": "Rapidly spreading rash with systemic features may indicate Stevens-Johnson Syndrome, toxic epidermal necrolysis, meningococcal septicaemia, or severe drug reaction.",
+      "recommended_action": "See a doctor urgently today. If the rash is progressing rapidly, go to the emergency department.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-SKIN-002",
+      "name": "Rash non-blanching (petechial/purpuric)",
+      "trigger_symptoms": ["rash"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["skin_non_blanching"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A rash that does not fade when pressed (non-blanching) could be a sign of meningococcal disease or another serious condition. Seek emergency care immediately.",
+      "clinical_rationale": "Non-blanching petechial or purpuric rash, especially with fever, may indicate meningococcal septicaemia — a rapidly fatal condition without treatment.",
+      "recommended_action": "Call emergency services or go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-HEADACHE-001",
+      "name": "Thunderclap headache (worst ever, sudden onset)",
+      "trigger_symptoms": ["headache"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["headache_worst_ever", "headache_sudden_onset"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A sudden, severe 'worst-ever' headache may indicate subarachnoid haemorrhage or other serious intracranial emergency. Seek emergency care immediately.",
+      "clinical_rationale": "Thunderclap headache has subarachnoid haemorrhage as the primary concern until proven otherwise.",
+      "recommended_action": "Call emergency services or go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-HEADACHE-002",
+      "name": "Headache with neurological symptoms",
+      "trigger_symptoms": ["headache"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["neuro_weakness_one_side", "neuro_speech_difficulty", "neuro_vision_changes", "headache_confusion"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Headache with neurological symptoms (weakness, speech difficulty, vision changes, confusion) may indicate a stroke or other intracranial emergency.",
+      "clinical_rationale": "Focal neurological deficits with headache require urgent imaging to exclude stroke, intracranial haemorrhage, or space-occupying lesion.",
+      "recommended_action": "Call emergency services immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-URINARY-001",
+      "name": "Urinary symptoms with high fever and flank pain",
+      "trigger_symptoms": ["urinary_burning", "urinary_frequency", "fever"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["urinary_flank_pain", "urinary_high_fever"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Urinary symptoms with fever and back/flank pain may indicate a kidney infection (pyelonephritis), which requires prompt medical treatment.",
+      "clinical_rationale": "Ascending UTI with systemic features suggests pyelonephritis, which requires antibiotics and monitoring for sepsis.",
+      "recommended_action": "See a doctor urgently today.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-URINARY-002",
+      "name": "Urinary symptoms in pregnant patient",
+      "trigger_symptoms": ["urinary_burning", "urinary_frequency"],
+      "trigger_conditions": {
+        "is_pregnant": true
+      },
+      "required_all": false,
+      "severity": "clinician_review_soon",
+      "user_message": "Urinary symptoms during pregnancy should be assessed by a healthcare provider, as urinary tract infections can pose risks during pregnancy.",
+      "clinical_rationale": "UTI in pregnancy carries risk of pyelonephritis and preterm labour; asymptomatic bacteriuria also requires treatment.",
+      "recommended_action": "See your midwife or doctor within 1–2 days.",
+      "population_specific": ["pregnant"]
+    },
+    {
+      "id": "RF-CHILD-001",
+      "name": "Fever with rash in child",
+      "trigger_symptoms": ["fever", "rash"],
+      "trigger_conditions": {
+        "age_bracket_in": ["infant_0_1", "toddler_1_3", "child_4_11"]
+      },
+      "required_all": true,
+      "severity": "urgent_same_day",
+      "user_message": "A child with fever and rash should be seen by a doctor today to rule out serious causes.",
+      "clinical_rationale": "Fever plus rash in a child has a differential including meningococcal disease, Kawasaki disease, and other serious infections.",
+      "recommended_action": "See a doctor urgently today. If the rash does not blanch or the child is very unwell, call emergency services.",
+      "population_specific": ["child"]
+    },
+    {
+      "id": "RF-CHILD-002",
+      "name": "Child not eating or drinking / lethargy",
+      "trigger_symptoms": [],
+      "trigger_conditions": {
+        "age_bracket_in": ["infant_0_1", "toddler_1_3", "child_4_11"],
+        "answer_contains": {
+          "question_ids": ["child_not_eating_drinking", "child_lethargic"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "A child who is not eating or drinking, or who is unusually drowsy or lethargic, should be seen by a doctor urgently.",
+      "clinical_rationale": "Reduced oral intake and lethargy in children are concerning markers of dehydration and systemic illness.",
+      "recommended_action": "See a doctor or go to urgent care today.",
+      "population_specific": ["child"]
+    },
+    {
+      "id": "RF-ELDERLY-001",
+      "name": "Elderly patient with falls and confusion",
+      "trigger_symptoms": ["confusion", "fainting", "dizziness"],
+      "trigger_conditions": {
+        "age_bracket_in": ["elderly_65_plus"]
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Confusion, dizziness, or falls in an older adult need urgent medical evaluation.",
+      "clinical_rationale": "New confusion in the elderly may indicate infection (UTI, pneumonia), medication adverse effect, stroke, or metabolic disturbance. Falls risk assessment is critical.",
+      "recommended_action": "See a doctor urgently today.",
+      "population_specific": ["elderly"]
+    },
+    {
+      "id": "RF-MED-001",
+      "name": "Suspected severe medication reaction",
+      "trigger_symptoms": ["rash", "fever"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["med_new_medication_recently", "med_reaction_timing"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Symptoms that started after a new medication may be a drug reaction. See a doctor urgently today and bring the medication with you.",
+      "clinical_rationale": "Drug reactions can range from mild rash to severe hypersensitivity (SJS/TEN, DRESS, anaphylaxis). Early recognition is critical.",
+      "recommended_action": "Stop the suspected medication if safe to do so and see a doctor urgently today.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-COUGH-001",
+      "name": "Cough with blood (haemoptysis)",
+      "trigger_symptoms": ["cough"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["cough_blood"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Coughing up blood (even a small amount) requires urgent medical assessment.",
+      "clinical_rationale": "Haemoptysis differential includes PE, lung cancer, TB, bronchiectasis, and vasculitis.",
+      "recommended_action": "See a doctor urgently today. If coughing large amounts of blood, call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-COUGH-002",
+      "name": "Cough with significant breathing difficulty",
+      "trigger_symptoms": ["cough", "shortness_of_breath", "wheezing"],
+      "trigger_conditions": {},
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A cough with significant breathing difficulty or wheezing may require emergency treatment.",
+      "clinical_rationale": "Acute bronchospasm, severe pneumonia, or foreign body aspiration can cause rapid respiratory deterioration.",
+      "recommended_action": "If struggling to breathe, call emergency services. If mild, seek urgent same-day review.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-THROAT-001",
+      "name": "Sore throat with inability to swallow or drooling",
+      "trigger_symptoms": ["sore_throat", "difficulty_swallowing"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["throat_unable_swallow_saliva", "throat_drooling"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Inability to swallow saliva or drooling with a sore throat may indicate a serious throat infection or abscess. Seek emergency care.",
+      "clinical_rationale": "Peritonsillar abscess, retropharyngeal abscess, or epiglottitis can cause airway compromise.",
+      "recommended_action": "Go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-THROAT-002",
+      "name": "Sore throat with breathing difficulty or stridor",
+      "trigger_symptoms": ["sore_throat", "shortness_of_breath"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["throat_noisy_breathing"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A sore throat with noisy breathing or breathing difficulty may indicate airway swelling. This is an emergency.",
+      "clinical_rationale": "Upper airway obstruction from angioedema, epiglottitis, or severe tonsillar hypertrophy is life-threatening.",
+      "recommended_action": "Call emergency services immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-EYE-001",
+      "name": "Eye: sudden vision loss or severe pain",
+      "trigger_symptoms": ["eye_redness"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["eye_sudden_vision_loss", "eye_severe_pain"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Sudden vision loss or severe eye pain is a medical emergency. Seek emergency eye care immediately.",
+      "clinical_rationale": "Acute angle-closure glaucoma, retinal detachment, central retinal artery occlusion, and endophthalmitis require emergency intervention.",
+      "recommended_action": "Go to the emergency department or emergency eye clinic immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-EYE-002",
+      "name": "Eye injury or chemical exposure",
+      "trigger_symptoms": ["eye_redness"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["eye_injury", "eye_chemical_exposure"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "An eye injury or chemical exposure needs immediate medical attention. For chemical exposure, irrigate the eye with clean water for at least 20 minutes while seeking emergency care.",
+      "clinical_rationale": "Chemical eye burns can cause permanent damage; penetrating eye injuries require immediate surgical assessment.",
+      "recommended_action": "Irrigate with clean water (chemical exposure). Go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-MSK-001",
+      "name": "Back pain with leg weakness or bowel/bladder changes",
+      "trigger_symptoms": ["back_pain"],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["msk_leg_weakness", "msk_bowel_bladder_changes", "msk_saddle_numbness"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "Back pain with leg weakness, numbness in the groin/saddle area, or loss of bladder/bowel control may indicate cauda equina syndrome. This is a surgical emergency.",
+      "clinical_rationale": "Cauda equina syndrome requires emergency MRI and decompressive surgery within hours to prevent permanent neurological damage.",
+      "recommended_action": "Go to the emergency department immediately.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-DEHYDRATION-001",
+      "name": "Signs of severe dehydration in child",
+      "trigger_symptoms": ["vomiting", "diarrhea"],
+      "trigger_conditions": {
+        "age_bracket_in": ["infant_0_1", "toddler_1_3", "child_4_11"],
+        "answer_contains": {
+          "question_ids": ["gi_reduced_urination", "child_not_eating_drinking", "child_lethargic"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "emergency_now",
+      "user_message": "A child showing signs of dehydration (reduced urination, not drinking, lethargy) with vomiting or diarrhoea needs emergency medical care.",
+      "clinical_rationale": "Paediatric dehydration can progress rapidly to hypovolaemic shock, especially in infants and young children.",
+      "recommended_action": "Take the child to the emergency department immediately.",
+      "population_specific": ["child", "infant"]
+    },
+    {
+      "id": "RF-WORSENING-001",
+      "name": "Rapidly worsening condition",
+      "trigger_symptoms": [],
+      "trigger_conditions": {
+        "answer_contains": {
+          "question_ids": ["general_rapidly_worsening"],
+          "values": ["yes"]
+        }
+      },
+      "required_all": false,
+      "severity": "urgent_same_day",
+      "user_message": "Symptoms that are rapidly getting worse need urgent medical review today.",
+      "clinical_rationale": "Rapid clinical deterioration can indicate progression of infection, internal bleeding, or other serious pathology.",
+      "recommended_action": "See a doctor or go to urgent care today. If very unwell, call emergency services.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-MENSTRUAL-001",
+      "name": "Very heavy menstrual bleeding with dizziness",
+      "trigger_symptoms": ["heavy_bleeding_menstrual", "dizziness"],
+      "trigger_conditions": {},
+      "required_all": true,
+      "severity": "urgent_same_day",
+      "user_message": "Very heavy menstrual bleeding with dizziness may indicate significant blood loss. See a doctor urgently today.",
+      "clinical_rationale": "Menorrhagia causing symptomatic anaemia or haemodynamic compromise requires urgent assessment.",
+      "recommended_action": "See a doctor urgently today. If feeling faint or bleeding is extremely heavy, go to the emergency department.",
+      "population_specific": []
+    },
+    {
+      "id": "RF-IMMUNO-001",
+      "name": "Immunocompromised patient with new symptoms",
+      "trigger_symptoms": [],
+      "trigger_conditions": {
+        "is_immunocompromised": true,
+        "symptom_count_gte": 1
+      },
+      "required_all": false,
+      "severity": "clinician_review_soon",
+      "user_message": "Because you have an immune-compromised condition, new symptoms should be reviewed by your healthcare team promptly, even if they seem minor.",
+      "clinical_rationale": "Immunocompromised patients may present atypically and can deteriorate rapidly from infections that would be self-limiting in healthy individuals.",
+      "recommended_action": "Contact your healthcare team or see a doctor within 1–2 days.",
+      "population_specific": ["immunocompromised"]
+    }
+  ]
+}
